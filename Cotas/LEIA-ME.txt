@@ -1,0 +1,4 @@
+﻿O Codex é lido diretamente dos eventos locais de uso. Para importar dados de outros agentes detectados, um exportador local pode gravar um arquivo por agente nesta pasta, por exemplo Cursor.json ou OpenCode.json. A barra não consulta contas externas. Use somente dados de uso, sem tokens ou senhas.
+Formato JSON de exemplo (datas de teste já vencidas)
+{"timestamp":"2025-01-01T00:00:00Z","primary":{"window_minutes":300,"used_percent":25,"resets_at":1735707600},"secondary":{"window_minutes":10080,"used_percent":40,"resets_at":1736294400}}
+timestamp é a data da medição em ISO 8601. resets_at é o instante da renovação em segundos Unix. used_percent é a porcentagem consumida. Omita janelas sem dados. O widget exibe somente períodos de 300 e 10080 minutos ainda válidos.

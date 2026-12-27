@@ -1,0 +1,28 @@
+/backup*/
+*.exe
+*.dll
+*.pdb
+*.log
+*.tmp
+*.bak
+/bin/
+/obj/
+.vs/
+*.user
+.env*
+Thumbs.db
+Desktop.ini
+
+# Dados locais
+/*.ini
+/*.json
+/*.txt
+/Atalhos/
+/Notas/
+/Cotas/*
+!/Cotas/LEIA-ME.txt
+*.lnk
+
+# Imagens geradas e fontes duplicadas
+/game-mode-designs/Fonts/
+/game-mode-designs/*.png
