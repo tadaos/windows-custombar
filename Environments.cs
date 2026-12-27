@@ -176,15 +176,15 @@ partial class Bar {
         if(!visualTimer.IsEnabled&&cfg.spectrum)SyncSpectrum();
         try{EvaluateRules();}catch(Exception ex){flows.paused=true;Log("Falha na regra: "+ex.Message);}
         if(lowPower && (++flowTicks%5)!=0)return;
-        Update();CheckWallpaper();if(!quiet)Observe();UpdateAI();
+        Update();RefreshLiveIsland();CheckWallpaper();if(!quiet)Observe();UpdateAI();
         if(panel.IsOpen&&refreshPanel!=null)refreshPanel();
     }
     [StructLayout(LayoutKind.Sequential)]
     struct FlashInfo { public uint size; public IntPtr handle;public uint flags,count,timeout; }
     [DllImport("user32.dll")] static extern bool FlashWindowEx(ref FlashInfo f);
-    void Signal(Flow rule,string main,string detail){
+    void Signal(Flow rule,string main,string detail,AgentRun task=null){
         if(testing||quiet||insideVideo)return;
-        if(rule.alert&&ready)Notice("\uF092",main,detail);
+        if(rule.alert&&ready)Notice("\uF092",main,detail,task:task);
         if(rule.chime)System.Media.SystemSounds.Asterisk.Play();
         if(rule.highlight){
             try{
@@ -203,7 +203,7 @@ partial class Bar {
             var rule=flows.rules.FirstOrDefault(r=>r.enabled&&r.trigger==5&&(Canonical(r.app)==""||Canonical(r.app)==Canonical(a.name)));
             if(rule==null)continue;
             lastAction=DateTime.Now.ToString("HH:mm:ss")+"  ·  "+rule.label;
-            Signal(rule,a.name,"Tarefa concluída · "+ProjectName(a));return true;
+            Signal(rule,a.name,"Tarefa concluída · "+ProjectName(a),a);return true;
         }
         return false;
     }

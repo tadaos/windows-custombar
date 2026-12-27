@@ -89,6 +89,15 @@
 <Button Name="Center" Margin="4,0,0,0" ToolTip="Central de controle" AutomationProperties.Name="Central de controle"><TextBlock FontFamily="FONTPATH#remixicon" FontSize="17" Text="&#xEC9D;"/></Button>
 <TextBlock Name="Clock" FontFamily="FONTPATH#Geist Mono" Margin="14,0,4,0" FontWeight="Medium"/>
 </StackPanel>
+<Grid Name="IslandLane" ClipToBounds="True">
+<Button Name="LiveIsland" Visibility="Collapsed" HorizontalAlignment="Left" VerticalAlignment="Center" Background="{DynamicResource Selected}" Padding="12,5" AutomationProperties.Name="Atividade dos agentes">
+ <DockPanel>
+  <Ellipse Name="LiveDot" Width="7" Height="7" Fill="{DynamicResource Accent}" Margin="0,0,9,0"/>
+  <TextBlock Name="LiveTime" DockPanel.Dock="Right" Foreground="{DynamicResource Accent}" FontFamily="FONTPATH#Geist Mono" FontSize="12" Margin="10,0,0,0"/>
+  <TextBlock Name="LiveAgent" FontWeight="SemiBold" Margin="0,0,8,0"/>
+  <TextBlock Name="LiveProject" Foreground="#CBCBD2" TextTrimming="CharacterEllipsis"/>
+ </DockPanel>
+</Button>
 <Grid Name="Music" MaxWidth="360" Margin="8,0" VerticalAlignment="Center">
 <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
 <Button Name="Choose" HorizontalContentAlignment="Center"><Grid><Grid.ColumnDefinitions><ColumnDefinition Width="Auto"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions><TextBlock FontFamily="FONTPATH#remixicon" Foreground="{DynamicResource Accent}" FontSize="16" Text="&#xEF83;" Margin="0,0,8,0"/><TextBlock Grid.Column="1" Name="Track" MaxWidth="270" Foreground="#FAF9F8" TextTrimming="CharacterEllipsis" Text="YouTube Music"/></Grid></Button>
@@ -96,7 +105,7 @@
 <Button Name="Prev" FontFamily="FONTPATH#remixicon" FontSize="16" Margin="1,0" ToolTip="Anterior" Content="&#xF13F;"/>
 <Button Name="Play" Background="{DynamicResource Action}" FontFamily="FONTPATH#remixicon" FontSize="16" Margin="1,0" ToolTip="Reproduzir" Content="&#xF00A;"/>
 <Button Name="Next" FontFamily="FONTPATH#remixicon" FontSize="16" Margin="1,0" ToolTip="Próxima" Content="&#xF143;"/>
-</StackPanel></Grid></DockPanel></Border></Window>
+</StackPanel></Grid></Grid></DockPanel></Border></Window>
 
 
 

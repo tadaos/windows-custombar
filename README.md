@@ -13,6 +13,12 @@ if ($LASTEXITCODE -eq 0) { .\TadaoBar.exe }
 
 Mantenha a pasta `Fonts` junto do executável. A barra grava preferências na própria pasta, que precisa permitir escrita.
 
+## Dynamic Island
+
+Quando há espaço ao lado do player, a ilha mostra o agente ativo, o projeto e o tempo decorrido. Clique para ver até três tarefas recentes ou abrir o Windows Terminal na pasta do projeto. O botão **Ver agentes** abre o histórico disponível. Em telas estreitas, use o indicador de IA.
+
+O aviso de conclusão individual fica disponível por sete segundos e aguarda enquanto o ponteiro estiver sobre ele. Ajuste o monitoramento e os alertas em **Agentes de IA**. A ilha respeita os perfis silenciosos. Para verificar o layout com sessões simuladas, execute `TadaoBar.exe --test --island` e confira `diagnostico.log`.
+
 ## Estrutura
 
 - `Bar.cs` e `Bar.xaml` iniciam a aplicação e definem a interface. O script compila os arquivos C# da raiz e incorpora o XAML.
@@ -27,6 +33,5 @@ Backups, binários, logs, atalhos, notas, cotas de uso e configurações pessoai
 
 ## Próximas ideias
 
-- Mostrar progresso e conclusão de tarefas de agentes na ilha central.
 - Diferenciar jogos e vídeos em tela cheia na seleção de perfis.
 - Avaliar os protótipos do Game Mode com métricas de desempenho.

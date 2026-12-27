@@ -31,7 +31,7 @@ partial class Bar {
     }
     void StartIsland(){
         if(ready||hidden.Contains("Island"))return;
-        seen=DateTimeOffset.UtcNow;ready=true;muted=null;oldMic=null;lastOutput=null;lastSong=null;oldVolume=-1;observations=0;
+        seen=DateTimeOffset.UtcNow;ready=true;RefreshLiveIsland();muted=null;oldMic=null;lastOutput=null;lastSong=null;oldVolume=-1;observations=0;
         hideIsland.Tick-=Dismiss;hideIsland.Tick+=Dismiss;
         try{
             if(!Directory.Exists(downloads))return;
@@ -50,14 +50,17 @@ partial class Bar {
         return ext==".tmp"||ext==".part"||ext==".crdownload";
     }
     void Dismiss(object sender,EventArgs args){
+        if(island.IsOpen&&island.IsHitTestVisible&&island.Child!=null&&island.Child.IsMouseOver)return;
         hideIsland.Stop();island.IsOpen=false;
     }
     void StopIsland(){
-        ready=false;hideIsland.Stop();island.IsOpen=false;
+        ready=false;RefreshLiveIsland();hideIsland.Stop();island.IsOpen=false;
         if(downloadsWatcher!=null){downloadsWatcher.Dispose();downloadsWatcher=null;}
     }
-    void Notice(string glyph,string main,string sub,int level=-1,ImageSource art=null){
+    void Notice(string glyph,string main,string sub,int level=-1,ImageSource art=null,AgentRun task=null){
+        if(task!=null&&panel.IsOpen&&panel.PlacementTarget==Btn("LiveIsland"))panel.IsOpen=false;
         if(quiet||insideVideo||panel.IsOpen||menu.IsOpen||(finder!=null&&finder.IsVisible))return;
+        if(island.IsOpen&&island.IsHitTestVisible&&task==null)return;
         var root=new DockPanel{Margin=new Thickness(14,10,14,10),Width=338};
         var mark=new Grid{Width=40,Height=40,Margin=new Thickness(0,0,13,0)};
         mark.SetResourceReference(Grid.BackgroundProperty,"Selected");
@@ -78,7 +81,16 @@ partial class Bar {
             var note=Text(sub,12);note.Foreground=Brushes.Silver;note.Margin=new Thickness(0,3,0,0);lines.Children.Add(note);
         }
         root.Children.Add(lines);
-        var container=Frame(root);
+        var card=new StackPanel();
+        card.Children.Add(root);
+        if(task!=null){
+            var actions=TaskActions(task);
+            actions.Margin=new Thickness(14,0,0,10);
+            card.Children.Add(actions);
+        }
+        island.IsHitTestVisible=task!=null;
+        hideIsland.Interval=TimeSpan.FromSeconds(task==null?2.8:7);
+        var container=Frame(card);
         bool opening=!island.IsOpen;
         island.HorizontalOffset=Math.Max(0,(w.ActualWidth-368)/2);
         island.PlacementTarget=w;island.Child=container;island.IsOpen=true;

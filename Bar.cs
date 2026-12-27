@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Diagnostics;
 using System.Windows;
 using System.Windows.Controls;
@@ -113,7 +113,7 @@ partial class Bar {
         Log("Barra reativada");
     }
     [STAThread] static void Main(string[] args){
-        bool test=args.Length==2 && args[0]=="--test" && (args[1]=="--panels" || args[1]=="--dock");
+        bool test=args.Length==2 && args[0]=="--test" && (args[1]=="--panels" || args[1]=="--dock" || args[1]=="--island");
         string report=System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"diagnostico.log");
         bool first;
         using(var wake=new EventWaitHandle(false,EventResetMode.AutoReset,"WindowsCustom.Bar.Show.v2"+(test?"Test":""),out first)){
@@ -133,6 +133,7 @@ partial class Bar {
                     string result=bar.player.Status+" outputs="+Outputs.List().Count+" VRAM="+Sensors.Vram+" ";
                     foreach(string name in new[]{"Cpu","Gpu","Ram","Net","Level","Clock"})
                         result+=name+" "+bar.Label(name).Text+" ";
+                    if(args[1]=="--island")result+=bar.CheckIsland();
                     if(args.Length>1 && args[1]=="--panels"){
                         bar.w.Opacity=0;bar.w.ShowActivated=false;
                         bar.w.Show();
@@ -142,6 +143,9 @@ partial class Bar {
                         bar.BuildFinder();bar.query.Text="12 * (5 + 2)";
                         if(bar.visible[0].title!="84" || Calculate("2 km em m")!="2000 m")throw new Exception("Calculadora");
                         bar.finder.Close();bar.Notice("\uF2A2","Teste","",42);bar.StopIsland();
+                        bar.Notice("\uF092","Codex","Teste",task:new AgentRun{name="Codex",folder=@"C:\projetos\teste"});
+                        if(!bar.island.IsOpen||!bar.island.IsHitTestVisible)throw new Exception("Aviso interativo");
+                        bar.StopIsland();
                         result+=" launcher+island OK";
                         bar.Center();bar.panel.IsOpen=false;
                         bar.Mixer();bar.panel.IsOpen=false;

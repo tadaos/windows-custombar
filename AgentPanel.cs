@@ -16,6 +16,7 @@ partial class Bar {
     long cutoff;
     Dictionary<string,long> completed=new Dictionary<string,long>();
     void InitAI(){
+        InitLiveIsland();
         Btn("Ai").Click+=delegate{OpenConfig(7);};
         Btn("Ai").Visibility=hidden.Contains("Ai")?Visibility.Collapsed:Visibility.Visible;
         cutoff=DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
@@ -104,6 +105,7 @@ partial class Bar {
         var b=Btn("Ai");
         if(count>0)b.SetResourceReference(Button.BackgroundProperty,"Selected");else b.Background=Brushes.Transparent;
         b.ToolTip=count>0?"Em execução · "+String.Join(", ",runs.Where(a=>a.Busy).Select(a=>a.name).Distinct()):"Agentes de IA";
+        RefreshLiveIsland();
         DrawAgents();
     }
     List<AgentRun> NewEnds(List<AgentRun> data){
@@ -128,7 +130,7 @@ partial class Bar {
                     var alerts=NewEnds(data);
                     if(!OnCompletion(alerts)&&ready&&!hidden.Contains("AiAlerts")&&alerts.Count>0){
                         var a=alerts[0];
-                        Notice("\uF092",alerts.Count==1?a.name+" · "+a.State:alerts.Count+" tarefas finalizadas",ProjectName(a));
+                        Notice("\uF092",alerts.Count==1?a.name+" · "+a.State:alerts.Count+" tarefas finalizadas",ProjectName(a),task:alerts.Count==1?a:null);
                     }
                 }
             }
