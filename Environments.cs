@@ -75,7 +75,7 @@ partial class Bar {
     bool ShowPart(string id){
         if(environment==0)return !hidden.Contains(id);
         if(environment==1)return id!="Music"||!hidden.Contains(id);
-        if(environment==2)return id=="Clock"||id=="GpuBox"||id=="CpuBox"||id=="AudioBox";
+        if(environment==2)return id=="Clock"||id=="GpuBox"||id=="CpuBox"||id=="AudioBox"||id=="RgbBox";
         if(environment==4)return id!="Music"&&!hidden.Contains(id);
         return id=="Clock";
     }

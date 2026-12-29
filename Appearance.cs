@@ -126,7 +126,7 @@ partial class Bar {
             string preview=await Task.Run(()=>Wallpaper.Preview());
             if(preview!=lastPreview){
                 var color=await Task.Run(()=>Wallpaper.Sample(preview));
-                liveColor=null;lastAccent=color;lastPreview=preview;
+                liveColor=null;rgbSample=null;lastAccent=color;lastPreview=preview;
                 Tint(true);SaveLook();
             }
             Note("Monitor 1   ·   "+lastAccent.Value.ToString().Remove(1,2));

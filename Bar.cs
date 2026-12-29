@@ -113,7 +113,7 @@ partial class Bar {
         Log("Barra reativada");
     }
     [STAThread] static void Main(string[] args){
-        bool test=args.Length==2 && args[0]=="--test" && (args[1]=="--panels" || args[1]=="--dock");
+        bool test=args.Length==2 && args[0]=="--test" && (args[1]=="--rgb" || args[1]=="--panels" || args[1]=="--dock");
         string report=System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"diagnostico.log");
         bool first;
         using(var wake=new EventWaitHandle(false,EventResetMode.AutoReset,"WindowsCustom.Bar.Show.v2"+(test?"Test":""),out first)){
@@ -133,6 +133,7 @@ partial class Bar {
                     string result=bar.player.Status+" outputs="+Outputs.List().Count+" VRAM="+Sensors.Vram+" ";
                     foreach(string name in new[]{"Cpu","Gpu","Ram","Net","Level","Clock"})
                         result+=name+" "+bar.Label(name).Text+" ";
+                    if(args[1]=="--rgb")result+=bar.CheckRgb();
                     if(args.Length>1 && args[1]=="--panels"){
                         bar.w.Opacity=0;bar.w.ShowActivated=false;
                         bar.w.Show();

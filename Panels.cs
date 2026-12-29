@@ -20,8 +20,8 @@ partial class Bar {
     StackPanel body;
     Canvas graph;
     TextBlock value,description;
-    string[] widgets={"Music","CpuBox","GpuBox","RamBox","NetBox","AudioBox","Clock"};
-    string[] captions={"Música do navegador","CPU","GPU","RAM","Rede","Áudio","Relógio"};
+    string[] widgets={"Music","CpuBox","GpuBox","RamBox","NetBox","AudioBox","Clock","RgbBox"};
+    string[] captions={"Música do navegador","CPU","GPU","RAM","Rede","Áudio","Relógio","Iluminação RGB"};
     string path=System.IO.Path.Combine(AppDomain.CurrentDomain.BaseDirectory,"barra.ini");
     HashSet<string> hidden=new HashSet<string>();
     int tick;
@@ -39,6 +39,7 @@ partial class Bar {
         try{if(File.Exists(path))hidden=new HashSet<string>(File.ReadAllLines(path));}catch(IOException){}
         player=new Player(w);
         Btn("Choose").Click+=delegate{ShowMusic();};
+        Btn("RgbBox").Click+=delegate{ShowRgb();};
         Btn("Center").Click+=delegate{Center();};
         panel.PreviewKeyDown+=(sender,args)=>{if(args.Key==System.Windows.Input.Key.Escape){panel.IsOpen=false;args.Handled=true;}};
         Layout();w.SizeChanged+=delegate{Layout();};

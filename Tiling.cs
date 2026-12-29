@@ -32,6 +32,9 @@ partial class Bar {
         public bool border=false,liveTheme=false,glass=false,motion=true,zoom=true;
         public bool spectrum=false;
         public int sensitivity=100;
+        public int rgbMode=0,rgbLevel=85,rgbMask=7;
+        public int rgbThemeBoost=60,rgbWallpaperBoost=60;
+        public string rgbHex="#00EEFF";
         public int transparency=25,zoomAmount=32;
         public List<string> order=new List<string>();
         public Dictionary<string,int[]> positions=new Dictionary<string,int[]>();
@@ -45,6 +48,10 @@ partial class Bar {
         p.widgetMonitor=Clamp(p.widgetMonitor,0,Screen.AllScreens.Length-1);
         p.transparency=Clamp(p.transparency,10,45);p.zoomAmount=Clamp(p.zoomAmount,10,40);
         p.sensitivity=Clamp(p.sensitivity,50,180);
+        p.rgbThemeBoost=Clamp(p.rgbThemeBoost,0,100);
+        p.rgbWallpaperBoost=Clamp(p.rgbWallpaperBoost,0,100);
+        p.rgbMode=Clamp(p.rgbMode,0,2);p.rgbLevel=Clamp(p.rgbLevel,0,100);p.rgbMask&=7;
+        if(!System.Text.RegularExpressions.Regex.IsMatch(p.rgbHex??"","^#[0-9a-fA-F]{6}$"))p.rgbHex="#00EEFF";
         p.keys=Clamp(p.keys,0,2);
         if(p.skip==null)p.skip="";
         if(p.order==null)p.order=new List<string>();

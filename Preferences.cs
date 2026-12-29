@@ -19,9 +19,10 @@ partial class Bar {
     int page;
     string[] pages={"Janelas","Aparência","Barra superior","Dock","Widgets","Atalhos","Perfis","Agentes de IA","Automações","Git","Clipboard","Desenvolvimento","Produtividade","Monitoramento"};
     string[] pageIcons={"\uEC14","\uEE4B","\uEC9D","\uEA42","\uEB27","\uF1F8","\uEAE5","\uF092","\uEC9D","\uED6A","\uEB91","\uEC14","\uEEB9","\uEBF0"};
-    string[] orderable={"CpuBox","GpuBox","RamBox","NetBox","AudioBox","Center","Clock"};
+    string[] orderable={"CpuBox","GpuBox","RamBox","NetBox","AudioBox","RgbBox","Center","Clock"};
     void ApplyOrder(){
         var group=(StackPanel)w.FindName("RightGroup");
+        if(!cfg.order.Contains("RgbBox")&&cfg.order.Contains("Center"))cfg.order.Insert(cfg.order.IndexOf("Center"),"RgbBox");
         cfg.order=cfg.order.Where(s=>orderable.Contains(s)).Concat(orderable).Distinct().ToList();
         foreach(var key in cfg.order){
             var element=(UIElement)w.FindName(key);group.Children.Remove(element);group.Children.Add(element);

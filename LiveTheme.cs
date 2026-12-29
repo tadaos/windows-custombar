@@ -80,7 +80,7 @@ partial class Bar {
         }
     }
     async void LiveTick(){
-        if(!cfg.liveTheme||!adaptive||sampling||DateTime.UtcNow<nextSample)return;
+        if(((!cfg.liveTheme||!adaptive)&&!RgbWallpaper)||sampling||DateTime.UtcNow<nextSample)return;
         sampling=true;
         var file=lastPreview;int frame=previewFrame++;
         try{
@@ -90,9 +90,10 @@ partial class Bar {
                 c=await Task.Run(()=>AnimatedPreview(file,frame));
                 source="Prévia animada · cores aproximadas";
             }
-            if(!cfg.liveTheme||!adaptive||file!=lastPreview||insideVideo||lowPower||exiting)return;
+            if(((!cfg.liveTheme||!adaptive)&&!RgbWallpaper)||file!=lastPreview||insideVideo||lowPower||exiting)return;
             liveSource=c.HasValue?source+"    "+c.Value.ToString().Remove(1,2):"Sem quadro disponível · paleta adaptativa";
-            if(c!=liveColor){liveColor=c;Tint(true);}
+            if(c.HasValue)rgbSample=c;
+            if(cfg.liveTheme&&adaptive&&c!=liveColor){liveColor=c;Tint(true);}
         }catch(Exception){liveSource="Amostra indisponível · paleta adaptativa";liveColor=null;Tint(true);}
         finally{sampling=false;nextSample=DateTime.UtcNow.AddSeconds(5);ShowSource();}
     }

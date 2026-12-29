@@ -28,7 +28,7 @@ partial class Bar {
         if(!clipListener)PollClipboard();
         if(liveStatus!=null)ShowSource();
         if(insideVideo||lowPower)return;
-        RefreshDev();RefreshGit();LiveTick();
+        RefreshDev();RefreshGit();LiveTick();RgbTick();
     }
     class BranchInfo {
         public string branch="HEAD",tracking="Sem upstream",oid="";

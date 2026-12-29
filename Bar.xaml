@@ -86,6 +86,7 @@
 <TextBlock Name="Level" Width="39"/>
 <Button Name="Output" ToolTip="Saída de áudio" ><TextBlock FontFamily="FONTPATH#remixicon" Text="&#xEA4E;"/></Button>
 </StackPanel>
+<Button Name="RgbBox" ToolTip="Iluminação RGB" AutomationProperties.Name="Iluminação RGB"><StackPanel Orientation="Horizontal"><Ellipse Name="RgbDot" Width="10" Height="10" Fill="{DynamicResource Accent}" Margin="0,0,6,0"/><TextBlock Text="RGB" FontSize="12"/></StackPanel></Button>
 <Button Name="Center" Margin="4,0,0,0" ToolTip="Central de controle" AutomationProperties.Name="Central de controle"><TextBlock FontFamily="FONTPATH#remixicon" FontSize="17" Text="&#xEC9D;"/></Button>
 <TextBlock Name="Clock" FontFamily="FONTPATH#Geist Mono" Margin="14,0,4,0" FontWeight="Medium"/>
 </StackPanel>
